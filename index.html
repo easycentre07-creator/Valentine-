@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 60px 40px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #ff4d6d;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.emoji {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ff4d6d 0%, #ff1744 100%);
+  color: white;
+  flex: 1;
+  max-width: 200px;
+}
+
+#yesBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+}
+
+#noBtn {
+  background: #e0e0e0;
+  color: #333;
+  flex: 1;
+  max-width: 200px;
+  position: absolute;
+}
+
+#noBtn:hover {
+  background: #d0d0d0;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  .container {
+    padding: 40px 20px;
+  }
+  
+  .buttons {
+    flex-direction: column;
+  }
+  
+  button {
+    max-width: 100% !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="emoji">💕</div>
+  <h1>Saavari, will you be my Valentine?</h1>
+  <div class="buttons">
+    <button id="yesBtn" onclick="goToSuccess()">Yes 💚</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+document.addEventListener("mousemove", moveButton);
+document.addEventListener("touchmove", moveButton);
+
+function moveButton(e) {
+  const rect = noBtn.getBoundingClientRect();
+  const mouseX = e.touches ? e.touches[0].clientX : e.clientX;
+  const mouseY = e.touches ? e.touches[0].clientY : e.clientY;
+
+  const distance = Math.hypot(
+    mouseX - (rect.left + rect.width/2),
+    mouseY - (rect.top + rect.height/2)
+  );
+
+  if (distance < 120) {
+    const speed = Math.max(15, 200 - distance);
+    const angle = Math.random() * 2 * Math.PI;
+
+    let newX = rect.left + Math.cos(angle) * speed;
+    let newY = rect.top + Math.sin(angle) * speed;
+
+    newX = Math.max(0, Math.min(window.innerWidth - rect.width, newX));
+    newY = Math.max(0, Math.min(window.innerHeight - rect.height, newY));
+
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+  }
+}
+
+function goToSuccess() {
+  window.location.href = "success.html";
+}
+</script>
+
+</body>
+</html>
